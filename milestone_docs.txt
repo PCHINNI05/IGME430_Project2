@@ -1,0 +1,36 @@
+IGME 430 – Project 2 Milestone Documentation
+Author: Praneel Chinni
+
+Purpose of the Application:
+    The purpose of my application, IGME Bank, is to simulate a simple and secure banking platform where
+    users can create accounts and log in to access a personal dashboard. The goal is to build a system
+    that manages private user data and provides financial features such as account balances, transactions,
+    and budgeting tools. Unlike DomoMaker, this application is intended to represent a real-world use case 
+    where security, data privacy, and user experience are important.
+
+Work Completed for This Milestone:
+    For this milestone, I implemented the full authentication system, including user signup, login, 
+    logout, and session management. I set up a Node.js server using Express, connected it to MongoDB
+    using Mongoose for storing user accounts, and used bcrypt to securely hash passwords. I also 
+    integrated Redis for session storage. On the client side, I created a React-based login and signup
+    interface that communicates with the server using fetch requests. Additionally, I set up Handlebars 
+    templates for the login and landing pages and configured webpack and Babel to bundle the client code.
+
+Work Remaining and Plan:
+    There is still a significant amount of work remaining. I need to implement the core banking features, 
+    such as storing and displaying account balances, tracking transactions, and creating multiple React 
+    components for interacting with this data. I also need to improve the UI/UX, and implement a profit 
+    model. My plan is to first design the data model for accounts and transactions, then build API endpoints 
+    to manage that data, and finally connect those endpoints to React components on the frontend. I will 
+    also allocate time near the end for polishing and debugging.
+
+Profit Model:
+    The planned profit model for this application is a premium account system. Users will be able to toggle 
+    a premium mode that unlocks additional features such as advanced analytics, budgeting tools, or an option
+    to create new account types. 
+
+Above and Beyond Plan:
+    To go above and beyond, I plan to improve the user interface using better styling and possibly a CSS framework, 
+    as well as implement more advanced React features such as component composition and state management. I may also 
+    try adding more realistic banking features, such as categorized transactions or visual data displays, depending on 
+    time constraints.

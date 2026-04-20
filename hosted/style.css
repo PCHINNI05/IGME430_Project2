@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #f5f7fb;
+  color: #162033;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 2rem;
+  background: #13294b;
+  color: #ffffff;
+  border-bottom: 4px solid #0d1d36;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navActions a {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #13294b;
+  font-weight: 700;
+}
+
+.userTag {
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+.pageWrap {
+  width: min(1100px, 92%);
+  margin: 3rem auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.introCard,
+.mainForm,
+.heroCard {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(17, 31, 55, 0.08);
+}
+
+.introCard,
+.heroCard {
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #4e6b9a;
+  font-weight: 700;
+}
+
+.mainForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 2rem;
+}
+
+.mainForm h2 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+}
+
+.mainForm label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.mainForm input[type='text'],
+.mainForm input[type='password'] {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid #ccd4e0;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.formSubmit {
+  margin-top: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #1f5eff;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formSubmit:hover {
+  background: #194ed1;
+}
+
+.messageBox {
+  width: min(700px, 92%);
+  margin: 0 auto 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: #ffe5e5;
+  color: #8a1f1f;
+  border: 1px solid #f1b1b1;
+}
+
+.hidden {
+  display: none;
+}
+
+.dashboard {
+  width: min(1100px, 92%);
+  margin: 3rem auto;
+}
+
+@media (max-width: 850px) {
+  .pageWrap {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+}

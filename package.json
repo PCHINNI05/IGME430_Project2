@@ -1,0 +1,53 @@
+{
+  "name": "project2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./server/app.js",
+  "scripts": {
+    "build": "webpack",
+    "webpack": "webpack",
+    "webpackWatch": "webpack watch",
+    "nodemon": "nodemon -e js,jsx,html,css --watch ./server --watch ./client --watch ./views ./server/app.js",
+    "start": "node ./server/app.js",
+    "pretest": "eslint ./server ./client",
+    "test": "echo \"Tests complete\"",
+    "heroku-postbuild": "webpack"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PCHINNI05/IGME430_Project2.git"
+  },
+  "keywords": [],
+  "author": "Praneel Chinni",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PCHINNI05/IGME430_Project2/issues"
+  },
+  "homepage": "https://github.com/PCHINNI05/IGME430_Project2#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "connect-redis": "^9.0.0",
+    "dotenv": "^17.4.1",
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.19.3",
+    "redis": "^5.9.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-react": "^7.28.5",
+    "@eslint/js": "^10.0.1",
+    "babel-loader": "^10.1.1",
+    "eslint": "^10.0.0",
+    "globals": "^17.3.0",
+    "nodemon": "^3.1.10",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1"
+  }
+}

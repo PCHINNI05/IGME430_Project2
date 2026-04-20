@@ -1,0 +1,24 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>IGME Bank</title>
+  <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">IGME Bank</div>
+    <div class="navActions">
+      <span class="userTag">{{username}}</span>
+      <a href="/logout">Log out</a>
+    </div>
+  </nav>
+
+  <section id="app"></section>
+
+  <div id="bankMessage" class="messageBox hidden">
+    <h3><span id="errorMessage"></span></h3>
+  </div>
+
+  <script src="/assets/appBundle.js"></script>
+</body>
+</html>
