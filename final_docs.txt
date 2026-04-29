@@ -1,0 +1,228 @@
+IGME Bank Project 2 Documentation
+
+Project Purpose
+
+The purpose of my application is to create a small personal banking and budgeting app. The app lets a user create a checking account and a savings account, deposit cash into checking, transfer money between checking and savings, and keep track of a monthly budget. The goal is not to be a real banking system, but to make a realistic banking-style web app where the user has private account data and can interact with it in useful ways.
+
+The app also includes budgeting tools. Users can set a monthly budget, manually log expenses, view how much they have spent, see how much is left, and review spending by category. This gives the app a practical purpose beyond just logging in. A user can actually use the app to simulate account management and monthly spending habits.
+
+
+React Usage
+
+I am using React for the dynamic parts of the application after the page loads. Handlebars is used to render the basic pages, and React takes over the interactive login/signup forms and the main app pages. The dashboard, budget page, and manage account page all update based on user data from the server.
+
+The main React components in the app include LoginWindow, SignupWindow, DashboardPage, AccountCard, TransferPanel, BudgetPage, BudgetSummaryCard, BudgetSetupForm, ExpenseForm, CategoryTotals, RecentExpenses, CategoryBudgetSliders, PremiumBudgetPrompt, PremiumInsightsCard, ManageAccountPage, and ChangePasswordCard. These components handle user interaction such as creating accounts, depositing cash, transferring funds, setting a budget, adding expenses, upgrading to premium, and changing the account password.
+
+React is also used to conditionally render content. For example, the savings card changes depending on whether the user is premium, the budget page hides the category sliders unless premium is active, and the dashboard shows inactive account cards until the user creates checking or savings accounts.
+
+
+MongoDB Data
+
+I am storing four main kinds of data in MongoDB using Mongoose models.
+
+The Account model stores the user's username, hashed password, premium status, and account creation date. Passwords are hashed with bcrypt before they are stored. The isPremium field is used to control premium features like high-yield savings, category budget sliders, and premium insights.
+
+The BankAccount model stores each user's checking and savings accounts. Each bank account has an owner, an account type, a balance, an active status, and a created date. The owner field links the account data to the logged-in user, so users only see their own banking data.
+
+The Budget model stores the user's monthly budget. It includes the owner, the current month key, the monthly budget limit, category percentage allocations, and the last updated date. Premium users can save category allocations that split their monthly budget across spending categories.
+
+The Expense model stores manually entered expenses. Each expense has an owner, amount, category, description, expense date, and created date. Expenses are filtered by the logged-in user and by the current month when budget totals are calculated.
+
+
+Profit Model
+
+My profit model is a premium account mode. The user can upgrade to premium from the Manage Account page. This is a proof-of-concept toggle, so the app does not collect payment information.
+
+Premium changes the app's behavior in a few ways. For savings accounts, premium users get high-yield savings at 4.00% APY instead of the standard low rate. On the budget page, premium users can use category budget sliders to split their monthly budget across categories. Premium users also get a premium insights card that shows which categories they are over or under budget in and by how much.
+
+This profit model fits the app because it gives users basic banking and budgeting tools for free, but more detailed planning features are locked behind premium.
+
+
+What Went Right
+
+The main thing that went right was turning the original idea into an app with several connected features. The checking and savings accounts, deposits, transfers, budgets, expenses, premium savings, and premium budgeting tools all work together instead of feeling like separate demos.
+
+I also think the data model ended up being pretty clean. Accounts, bank accounts, budgets, and expenses are separated into different Mongoose models, and most user data is tied back to the current session account. That made it easier to keep each user's data private.
+
+The React components also became more reusable as the project developed. For example, the account cards and budget cards are built in a way where they can update based on props and server data instead of being hard-coded static sections.
+
+
+What Went Wrong
+
+One thing that went wrong was that I underestimated how many small pieces had to work together. Adding a new feature usually meant updating the model, controller, router, React component, CSS, and sometimes the documentation. It was easy to miss one of those pieces and end up with an undefined route or a frontend request that returned a 404.
+
+I also ran into some issues with ESLint and runtime errors near the end. For example, I had to fix browser globals in client-side files and remove unused error variables after cleaning up console statements. These were small problems, but they mattered because the final project needs to run cleanly.
+
+Another challenge was keeping the premium feature consistent. I originally had some premium labels in the UI before the premium status was fully connected to the account model. I fixed that by storing premium status in the Account model and using the server-provided isPremium value throughout the frontend.
+
+
+What I Learned
+
+I learned more about how a full-stack Express and React app is connected from end to end. A feature is not just one piece of code; it usually needs database storage, backend validation, route handling, frontend state, fetch requests, and user interface updates.
+
+I also got better at thinking about user-specific data. Since this app has financial-style information, it was important to make sure account, budget, and expense queries all use the logged-in user's account id. That helped me understand how session-based apps protect private data.
+
+I also learned that polish takes a lot of time. Even after the main features worked, I still had to clean up CSS, fix labels, improve spacing, make the app feel consistent, and check for lint/runtime issues.
+
+
+Future Improvements
+
+If I continued working on the app, I would add transaction history for deposits and transfers. Right now, the balances change, but the dashboard does not show a full list of banking activity. A transaction model would make the banking side feel more complete.
+
+I would also connect expenses to account balances. Currently, budget expenses are manually logged for tracking, but they do not withdraw money from checking. A better version would let users mark an expense as paid from checking and automatically update both the budget and account balance.
+
+I would also add better charts to the budget page, such as a pie chart for spending by category or a month-over-month comparison. For the premium version, I would make the insights more detailed and give suggestions based on spending patterns.
+
+
+Above and Beyond Work
+
+I went above and beyond by adding a premium system that actually changes the app instead of only showing a label. Premium users get high-yield savings, category budget sliders, and category spending insights.
+
+The category budget sliders are more than a basic CRUD feature. They let the user divide their monthly budget by percentage and then compare actual spending against the allocated amount for each category. The premium insights card uses that data to tell the user which categories are over or under budget and by how much.
+
+I also added multiple connected financial features instead of only doing one simple database interaction. The app includes checking and savings account creation, deposits, transfers, monthly budgets, expenses, premium account status, and password management.
+
+
+Borrowed Code and Code Fragments
+
+I used the class DomoMaker project structure as a starting point for the general Express, React, Webpack, session, and authentication setup. I changed the styling, removed Domo-related behavior, and rebuilt the application around the IGME Bank concept.
+
+I also used documentation for the npm packages used in the project, including Express, Mongoose, bcrypt, express-session, connect-redis, and React. These packages are used for the server, database models, password hashing, sessions, Redis storage, and frontend components.
+
+I used ChatGPT as a coding assistant while building and debugging parts of the project. I used it to help draft/refine some React components, server controller logic, CSS organization, and documentation wording. I reviewed and edited the generated code so that it fit my project structure and assignment requirements.
+
+
+Endpoint Documentation
+
+URL: /login
+Supported Methods: GET
+Middleware: Requires Secure, Requires Logout
+Query/Body Params: None
+Description: Renders the login/signup page for users who are not already logged in. If the user is already logged in, the logout middleware redirects them to the main app page.
+Return Type(s): HTML
+
+URL: /login
+Supported Methods: POST
+Middleware: Requires Secure, Requires Logout
+Query/Body Params: username, pass
+Description: Attempts to authenticate the user with the supplied username and password. If successful, the server saves the account data into the session and returns a redirect to /app. If unsuccessful, it returns an error message.
+Return Type(s): JSON
+
+URL: /signup
+Supported Methods: POST
+Middleware: Requires Secure, Requires Logout
+Query/Body Params: username, pass, pass2
+Description: Creates a new user account. The password confirmation must match, and the password is hashed before it is saved. If signup succeeds, the user is logged in and redirected to /app.
+Return Type(s): JSON
+
+URL: /logout
+Supported Methods: GET
+Middleware: Requires Login
+Query/Body Params: None
+Description: Destroys the current user's session and redirects them back to the login page.
+Return Type(s): Redirect
+
+URL: /changePassword
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: currentPass, newPass, newPass2
+Description: Changes the logged-in user's password. The current password must be correct, the new passwords must match, and the new password is hashed with bcrypt before being saved.
+Return Type(s): JSON
+
+URL: /app
+Supported Methods: GET
+Middleware: Requires Login
+Query/Body Params: None
+Description: Renders the main React app shell for the account dashboard. The dashboard itself is populated dynamically by React using server data endpoints.
+Return Type(s): HTML
+
+URL: /budget
+Supported Methods: GET
+Middleware: Requires Login
+Query/Body Params: None
+Description: Renders the same React app shell, but React displays the budget page based on the browser route.
+Return Type(s): HTML
+
+URL: /manage-account
+Supported Methods: GET
+Middleware: Requires Login
+Query/Body Params: None
+Description: Renders the React app shell for the manage account page. This page includes premium controls and password change functionality.
+Return Type(s): HTML
+
+URL: /getAccounts
+Supported Methods: GET
+Middleware: Requires Login
+Query/Body Params: None
+Description: Retrieves the logged-in user's checking and savings accounts from MongoDB. It also returns the user's premium status so the frontend can show the correct premium/high-yield savings state.
+Return Type(s): JSON
+
+URL: /createAccount
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: accountType
+Description: Creates a checking or savings account for the logged-in user. The endpoint only accepts accountType values of checking or savings and prevents duplicate account types for the same user.
+Return Type(s): JSON
+
+URL: /togglePremium
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: None
+Description: Toggles the logged-in user's premium account status. This is the proof-of-concept profit model for the app. The updated premium status is saved to MongoDB and returned to the client.
+Return Type(s): JSON
+
+URL: /depositCash
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: amount
+Description: Deposits money into the logged-in user's checking account. The user must already have a checking account, and the amount must be a positive number.
+Return Type(s): JSON
+
+URL: /transferFunds
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: fromAccountType, toAccountType, amount
+Description: Transfers funds between the user's checking and savings accounts. Both accounts must exist, the source and destination must be different, and the source account must have enough funds.
+Return Type(s): JSON
+
+URL: /getBudgetData
+Supported Methods: GET
+Middleware: Requires Login
+Query/Body Params: None
+Description: Retrieves the logged-in user's current month budget data. This includes the monthly budget, expenses, total spent, remaining budget, budget status, category totals, premium status, and category budget details.
+Return Type(s): JSON
+
+URL: /setMonthlyBudget
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: limit
+Description: Sets or updates the logged-in user's monthly budget for the current month. If a budget already exists for the month, it is updated. If not, one is created.
+Return Type(s): JSON
+
+URL: /setCategoryAllocations
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: categoryAllocations
+Description: Saves premium category budget percentages for the current month. This endpoint is only available to premium users. The percentages must be valid categories and must add up to exactly 100%.
+Return Type(s): JSON
+
+URL: /addExpense
+Supported Methods: POST
+Middleware: Requires Login
+Query/Body Params: amount, category, description, expenseDate
+Description: Adds a manually entered expense for the logged-in user. The amount must be positive and the category must be one of the supported budget categories. The endpoint returns updated budget data after the expense is saved.
+Return Type(s): JSON
+
+URL: /
+Supported Methods: GET
+Middleware: Requires Secure, Requires Logout
+Query/Body Params: None
+Description: Renders the login/signup page as the default landing page for logged-out users. If a user is already logged in, they are redirected to /app.
+Return Type(s): HTML or Redirect
+
+URL: All unmatched routes
+Supported Methods: ALL
+Middleware: Requires Secure
+Query/Body Params: None
+Description: Handles non-existent pages by returning the custom 404 page.
+Return Type(s): HTML with 404 status code

@@ -13,10 +13,17 @@ const AccountSchema = new mongoose.Schema({
     unique: true,
     match: /^[A-Za-z0-9_\-.]{1,16}$/,
   },
+
   password: {
     type: String,
     required: true,
   },
+
+  isPremium: {
+    type: Boolean,
+    default: false,
+  },
+
   createdDate: {
     type: Date,
     default: Date.now,
@@ -26,6 +33,7 @@ const AccountSchema = new mongoose.Schema({
 AccountSchema.statics.toAPI = (doc) => ({
   username: doc.username,
   _id: doc._id,
+  isPremium: doc.isPremium,
 });
 
 AccountSchema.statics.generateHash = (password) => bcrypt.hash(password, saltRounds);

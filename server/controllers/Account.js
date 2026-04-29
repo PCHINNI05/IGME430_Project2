@@ -55,8 +55,6 @@ const signup = async (req, res) => {
 
     return res.json({ redirect: '/app' });
   } catch (err) {
-    console.log(err);
-
     if (err.code === 11000) {
       return res.status(400).json({ error: 'Username already in use!' });
     }
@@ -65,12 +63,74 @@ const signup = async (req, res) => {
   }
 };
 
-const notFound = (req, res) => res.status(404).render('login');
+const changePassword = async (req, res) => {
+  const currentPass = `${req.body.currentPass}`;
+  const newPass = `${req.body.newPass}`;
+  const newPass2 = `${req.body.newPass2}`;
+
+  if (!currentPass || !newPass || !newPass2) {
+    return res.status(400).json({
+      error: 'All password fields are required!',
+    });
+  }
+
+  if (newPass !== newPass2) {
+    return res.status(400).json({
+      error: 'New passwords do not match!',
+    });
+  }
+
+  if (currentPass === newPass) {
+    return res.status(400).json({
+      error: 'New password must be different from your current password.',
+    });
+  }
+
+  try {
+    const account = await Account.findById(req.session.account._id).exec();
+
+    if (!account) {
+      return res.status(404).json({
+        error: 'Account not found.',
+      });
+    }
+
+    return Account.authenticate(account.username, currentPass, async (err, authAccount) => {
+      if (err || !authAccount) {
+        return res.status(401).json({
+          error: 'Current password is incorrect.',
+        });
+      }
+
+      try {
+        const hash = await Account.generateHash(newPass);
+
+        account.password = hash;
+        await account.save();
+
+        return res.json({
+          message: 'Password updated successfully.',
+        });
+      } catch {
+        return res.status(500).json({
+          error: 'An error occurred while changing your password.',
+        });
+      }
+    });
+  } catch {
+    return res.status(500).json({
+      error: 'An error occurred while changing your password.',
+    });
+  }
+};
+
+const notFound = (req, res) => res.status(404).render('notFound');
 
 module.exports = {
   loginPage,
   login,
   signup,
   logout,
+  changePassword,
   notFound,
 };
