@@ -1,6 +1,11 @@
+/* global document, window */
+
 const handleError = (message) => {
-  document.getElementById('errorMessage').textContent = message;
-  document.getElementById('bankMessage').classList.remove('hidden');
+  const errorMessage = document.querySelector('#errorMessage');
+  const messageBox = document.querySelector('#bankMessage');
+
+  errorMessage.textContent = message;
+  messageBox.classList.remove('hidden');
 };
 
 const sendPost = async (url, data, handler) => {
